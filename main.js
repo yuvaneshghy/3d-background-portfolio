@@ -138,18 +138,117 @@ window.addEventListener('load', () => {
     }, 25);
   }
 
-  const sections = document.querySelectorAll('section');
-  const links = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let cur = '';
-    sections.forEach((s) => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
-    links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
-  });
-
-  const toggle = document.querySelector('.nav-toggle');
+  /* ---------- Dynamic Navbar (floating pill, progress, sliding indicator, smart hide) ---------- */
+  const nav = document.querySelector('.nav');
   const menu = document.querySelector('.nav-links');
-  toggle.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
+  const toggle = document.querySelector('.nav-toggle');
+  const links = menu ? Array.from(menu.querySelectorAll('a')) : [];
+  const sections = document.querySelectorAll('section[id]');
+  const hasHashLinks = links.some((l) => (l.getAttribute('href') || '').startsWith('#'));
+
+  if (nav) {
+    // Scroll progress bar along bottom edge of navbar
+    const progress = document.createElement('div');
+    progress.className = 'nav-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    nav.appendChild(progress);
+
+    // Sliding active/hover pill indicator (desktop)
+    let indicator = null;
+    if (menu) {
+      indicator = document.createElement('span');
+      indicator.className = 'nav-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      menu.prepend(indicator);
+    }
+
+    const moveIndicatorTo = (target) => {
+      if (!indicator || !menu) return;
+      if (!target || window.innerWidth <= 760) {
+        indicator.classList.remove('visible');
+        return;
+      }
+      const mRect = menu.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      indicator.style.width = tRect.width + 'px';
+      indicator.style.height = tRect.height + 'px';
+      indicator.style.transform = `translate(${tRect.left - mRect.left}px, ${tRect.top - mRect.top}px)`;
+      indicator.classList.add('visible');
+    };
+
+    const getActiveLink = () => links.find((l) => l.classList.contains('active')) || null;
+
+    links.forEach((link) => {
+      link.addEventListener('mouseenter', () => moveIndicatorTo(link));
+      link.addEventListener('focus', () => moveIndicatorTo(link));
+    });
+    if (menu) {
+      menu.addEventListener('mouseleave', () => moveIndicatorTo(getActiveLink()));
+    }
+
+    // Sync indicator after fonts/layout settle and on resize
+    requestAnimationFrame(() => moveIndicatorTo(getActiveLink()));
+    window.addEventListener('load', () => setTimeout(() => moveIndicatorTo(getActiveLink()), 120));
+    window.addEventListener('resize', () => moveIndicatorTo(getActiveLink()));
+
+    // Scroll state: floating pill + progress
+    let ticking = false;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+
+      nav.classList.toggle('scrolled', y > 40);
+      progress.style.width = pct + '%';
+
+      // Only update .active on scroll for pages with in-page #section nav links
+      if (hasHashLinks && sections.length) {
+        let cur = '';
+        sections.forEach((s) => {
+          if (y >= s.offsetTop - 160) cur = s.id;
+        });
+        if (cur) {
+          const match = links.find((l) => l.getAttribute('href') === '#' + cur);
+          if (match) {
+            links.forEach((l) => l.classList.toggle('active', l === match));
+            if (!menu.matches(':hover')) moveIndicatorTo(match);
+          }
+        }
+      }
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+    onScroll();
+
+    // Mobile drawer toggle with hamburger -> X animation
+    if (toggle && menu) {
+      toggle.setAttribute('aria-expanded', 'false');
+      const setOpen = (open) => {
+        menu.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!menu.classList.contains('open'));
+      });
+      links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', (e) => {
+        if (menu.classList.contains('open') && !nav.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
+      });
+    }
+  }
 })();
 
 /* ---------- Card glow follow cursor ---------- */
