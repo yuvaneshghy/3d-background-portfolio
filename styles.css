@@ -208,49 +208,6 @@ body.light .nav.scrolled {
   background-clip: text;
   color: transparent;
   justify-self: start;
-<<<<<<< HEAD
-}
-.nav-links {
-  display: flex;
-  gap: 1.8rem;
-  list-style: none;
-  justify-self: center;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.nav-links a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: .9rem;
-  padding: .45rem 1rem;
-  border-radius: 50px;
-  transition: color .3s, background .3s, box-shadow .3s, transform .3s;
-  position: relative;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50px;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity .3s;
-  pointer-events: none;
-}
-.nav-links a:hover, .nav-links a.active {
-  color: #fff;
-  background: rgba(108,92,231,.18);
-  box-shadow: 0 6px 18px rgba(0,210,255,.25);
-  transform: translateY(-2px);
-}
-.nav-links a:hover::after, .nav-links a.active::after { opacity: 1; }
-.nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; }
-.nav-toggle span { width: 26px; height: 2px; background: var(--text); transition: .3s; }
-=======
   transition: letter-spacing .35s ease, transform .35s ease;
 }
 .nav-logo:hover { letter-spacing: .2em; transform: scale(1.03); }
@@ -340,7 +297,6 @@ body.light .nav-links a.active {
 .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle.open span:nth-child(2) { opacity: 0; width: 0; }
 .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
->>>>>>> orgin/master
 
 /* Social icons (right edge of nav) */
 .nav-socials {
@@ -986,31 +942,11 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* Responsive */
 @media (max-width: 760px) {
-<<<<<<< HEAD
-  .nav {
-    grid-template-columns: auto 1fr auto;
-    padding: .8rem 5vw;
-  }
-  .nav-links {
-    position: fixed; top: 64px; right: 0; flex-direction: column;
-    background: rgba(11,14,22,.95); padding: 2rem; gap: 1.5rem;
-    transform: translateX(100%); transition: transform .4s; width: 60%;
-    backdrop-filter: blur(10px);
-    justify-self: end;
-  }
-  .nav-links.open { transform: translateX(0); }
-  .nav-toggle { display: flex; }
-  .nav-socials { gap: .4rem; }
-  .ns { width: 32px; height: 32px; }
-=======
->>>>>>> orgin/master
   .about-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
 }
 
-<<<<<<< HEAD
-=======
 @media (prefers-reduced-motion: reduce) {
   .nav,
   .nav-indicator,
@@ -1023,7 +959,6 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   }
 }
 
->>>>>>> orgin/master
 /* ---------- Latest Updates (LinkedIn) ---------- */
 .section-label {
   display: inline-flex; align-items: center; gap: .4rem;
@@ -1116,10 +1051,6 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
   .section { padding: 5rem 5vw; }
   .nav {
     grid-template-columns: auto 1fr auto auto;
-<<<<<<< HEAD
-    padding: .8rem 5vw;
-    gap: .8rem;
-=======
     padding: .75rem 5vw;
     gap: .65rem;
   }
@@ -1128,34 +1059,11 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
     width: 94vw;
     padding: .6rem 1rem;
     border-radius: 999px;
->>>>>>> orgin/master
   }
   .nav-logo { justify-self: start; order: 1; }
   .theme-toggle { order: 2; justify-self: end; }
   .nav-socials { order: 3; justify-self: end; }
   .nav-toggle { order: 4; justify-self: end; }
-<<<<<<< HEAD
-  .nav-links {
-    position: fixed;
-    top: 60px;
-    right: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    background: rgba(11,14,22,.97);
-    padding: 1.5rem 2rem;
-    gap: 1.2rem;
-    width: min(72%, 280px);
-    border-left: 1px solid var(--card-border);
-    border-bottom: 1px solid var(--card-border);
-    border-radius: 0 0 0 16px;
-    transform: translateX(100%);
-    transition: transform .4s ease;
-    justify-self: end;
-    backdrop-filter: blur(12px);
-  }
-  .nav-links.open { transform: translateX(0); }
-  .nav-links a { width: 100%; text-align: left; }
-=======
   .nav-indicator { display: none; }
   .nav-links {
     position: fixed;
@@ -1211,7 +1119,6 @@ html.js .reveal.visible { opacity: 1; transform: translateY(0); }
     background: linear-gradient(135deg, rgba(108,92,231,.28), rgba(0,210,255,.22));
     border: 1px solid rgba(0,210,255,.4);
   }
->>>>>>> orgin/master
   .nav-toggle { display: flex; }
   .nav-socials { gap: .4rem; }
   .ns { width: 32px; height: 32px; }
